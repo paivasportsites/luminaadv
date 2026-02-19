@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Advocacia & Consultoria | Defesa Estratégica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* VARIÁVEIS DE CORES E ESTILO */
+        :root {
+            --primary: #1A2A3A; /* Azul Petróleo Profundo */
+            --accent: #C5A059;  /* Ouro Acetinado */
+            --accent-hover: #A68545;
+            --bg-light: #F9F9F9;
+            --text-dark: #222;
+            --text-light: #FFF;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* RESET BÁSICO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--text-light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--text-light);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-header {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .btn-header:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(26, 42, 58, 0.85), rgba(26, 42, 58, 0.85)), 
+                        url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cta-main {
+            background-color: var(--accent);
+            padding: 15px 40px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .cta-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        /* ÁREAS DE ATUAÇÃO (CARDS) */
+        .areas {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 15px auto;
+        }
+
+        .grid-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--accent);
+        }
+
+        .card svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* DIFERENCIAIS */
+        .features {
+            padding: 80px 0;
+            background: var(--primary);
+            color: white;
+        }
+
+        .grid-features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-item h4 {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* SOBRE */
+        .about {
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text { flex: 1; min-width: 300px; }
+        .about-img { 
+            flex: 1; 
+            min-width: 300px; 
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1000') no-repeat center center/cover;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0F1A25;
+            color: rgba(255,255,255,0.7);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .nav-links, .btn-header { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .about { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Lumina</div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#areas">Atuação</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+                <a href="#" class="btn-header">Agendar Consulta</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Defesa Estratégica e Soluções Jurídicas Personalizadas</h1>
+                <p>Compromisso com a justiça e excelência técnica para proteger seus interesses e o seu patrimônio.</p>
+                <a href="#contato" class="cta-main">Falar com Especialista</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="areas" class="areas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Áreas de Atuação</h2>
+            </div>
+            <div class="grid-areas">
+                <div class="card">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                    <h3>Direito Civil</h3>
+                    <p>Resolução de conflitos contratuais, responsabilidade civil e direitos reais.</p>
+                </div>
+                <div class="card">
+                    <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                    <h3>Direito Empresarial</h3>
+                    <p>Consultoria estratégica para empresas, fusões e gestão de riscos jurídicos.</p>
+                </div>
+                <div class="card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <h3>Direito do Trabalho</h3>
+                    <p>Defesa dos direitos trabalhistas e assessoria preventiva para empregadores.</p>
+                </div>
+                <div class="card">
+                    <svg viewBox="0 0 24 24"><path d="M10 2v10H2v2h2v5c0 1.1.9 2 2 2h3v-2H6v-5h4V2zm4 2v5h4V4h-4zm0 7v9h2v-2h3c1.1 0 2-.9 2-2v-5h-7zm5 5h-3v-3h3v3z"/></svg>
+                    <h3>Planejamento Sucessório</h3>
+                    <p>Organização de heranças, inventários e proteção de bens familiares.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="grid-features">
+                <div class="feature-item">
+                    <h4>Atendimento Consultivo</h4>
+                    <p>Análise humana e detalhada.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Sigilo Absoluto</h4>
+                    <p>Segurança total de dados.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Experiência Comprovada</h4>
+                    <p>Mais de 15 anos de atuação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="container about">
+        <div class="about-img"></div>
+        <div class="about-text">
+            <div class="section-title" style="text-align: left;">
+                <h2>Sobre o Escritório</h2>
+            </div>
+            <p>O Lumina Advocacia nasceu com o propósito de oferecer uma advocacia de alto nível, unindo tradição e inovação. Entendemos que cada caso é único, por isso priorizamos o atendimento personalizado.</p>
+            <br>
+            <p>Nossa equipe é composta por especialistas dedicados a encontrar as melhores soluções jurídicas, seja por vias consensuais ou litigiosas, sempre com transparência e ética.</p>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">LUMINA</div>
+                    <p>Justiça, Ética e Compromisso.</p>
+                </div>
+                <div>
+                    <h3>Links Úteis</h3>
+                    <ul style="margin-top: 15px;">
+                        <li><a href="#">Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Blog Jurídico</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contato</h3>
+                    <p style="margin-top: 15px;">contato@luminaadv.com.br</p>
+                    <p>(11) 99999-9999</p>
+                    <p>Av. Paulista, 1000 - SP</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Lumina Advocacia & Consultoria. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll suave para os links do menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
